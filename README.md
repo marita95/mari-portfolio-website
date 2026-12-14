@@ -20,8 +20,8 @@ assets/fonts/          Vollkorn + Fira Code (self-hosted, SIL OFL)
 assets/images/         logo, gallery photos, blog images
 _galleries/*.md        one file per photo gallery (front-matter image lists)
 _posts/*.html          blog posts (vignettes)
-index.html             home page
-photos.html  blog.html about.html  404.html
+index.html             home page (about.html only forwards to it)
+photos.html  blog.html  404.html
 CNAME                  custom domain for GitHub Pages
 ```
 

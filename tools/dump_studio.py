@@ -100,6 +100,8 @@ def dump():
 
     for p in sorted(glob.glob("*.html")):
         fm, body = split_fm(read(p))
+        if fm_raw(fm, "redirect_to"):                # only forwards an old address
+            continue
         add("page", p, title=fm_get(fm, "title"), titleRaw=fm_raw(fm, "title"), permalink=fm_get(fm, "permalink"),
             heading=fm_get(fm, "heading"), layout=fm_get(fm, "layout"), blocks=html_blocks(body))
     for p in sorted(glob.glob("_posts/*")):

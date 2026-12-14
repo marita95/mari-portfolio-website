@@ -186,7 +186,7 @@
       '<datalist id="cats"><option value="Drops"><option value="vignettes"></datalist>';
     if (local.kind === "page") return (local.layout === "home" || local.heading ? field("Big heading", "heading", "text", "The large line at the top.") : "") +
       field("Title", "title", "text", local.heading ? "Shown in the browser tab." : "") +
-      (local.path === "index.html" ? "" : field("Address", "permalink", "text", "For example /about/")) +
+      (local.path === "index.html" ? "" : field("Address", "permalink", "text", "For example /now/")) +
       (isNew(local) ? field("Layout", "layout", "", "", ["page", "home", "default"]) : "");
     if (local.kind === "gallery") return field("Title", "title", "text") + field("Order", "order", "number", "Position on the homepage.") + field("Cover image", "cover", "text");
     return field("Site title", "siteTitle", "text") + field("Tagline", "tagline", "text") + field("Footer line", "footerLine", "text");
