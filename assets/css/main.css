@@ -108,6 +108,11 @@ main { display: block; margin-top: var(--space-60); }
 .nav-list a { font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem); }
 
 /* ============================== Hero / tiles ========================== */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.visually-hidden + .tiles-grid { margin-top: 0; }
 .hero-intro { margin-top: var(--gap); }
 .hero-intro p { margin: 0; }
 

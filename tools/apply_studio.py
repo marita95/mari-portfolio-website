@@ -111,6 +111,8 @@ def render(it):
             fm.append("heading: " + yaml_str(it["heading"]))
     fm.append("---")
     parts = [x for x in (block_out(b, as_html) for b in it.get("blocks") or []) if x]
+    if not parts:
+        return "\n".join(fm) + "\n"
     return "\n".join(fm) + "\n" + ("\n".join(parts) if as_html else "\n" + "\n\n".join(parts)) + "\n"
 
 

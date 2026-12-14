@@ -125,6 +125,7 @@
       if (it.heading) fm.push("heading: " + yaml(it.heading));
     }
     var parts = (it.blocks || []).map(function (b) { return blockOut(b, html); }).filter(Boolean);
+    if (!parts.length) return fm.concat("---").join("\n") + "\n";
     return fm.concat("---").join("\n") + "\n" + (html ? parts.join("\n") : "\n" + parts.join("\n\n")) + "\n";
   }
 
@@ -138,11 +139,12 @@
       return "<h1>" + esc(it.title) + "</h1>" + (it.images || []).filter(function (i) { return i.src; })
         .map(function (i) { return placeholder(i.src.split("/").pop() + (i.alt ? ": " + i.alt : "")); }).join("");
     var shown = it.kind === "page" && it.heading ? it.heading : it.title;
-    return "<h1>" + esc(shown || "Untitled") + "</h1>" + (it.blocks || []).map(function (b) {
+    var bare = it.layout === "home" && !it.heading;
+    return (bare ? "" : "<h1>" + esc(shown || "Untitled") + "</h1>") + (it.blocks || []).map(function (b) {
       if (b.type === "image") return placeholder("Image: " + (b.src || "no path yet"));
       if (b.type === "html") return placeholder("HTML: " + (b.html || "").replace(/\s+/g, " ").slice(0, 110));
       return blockOut(b, true, "<a>$1</a>");
-    }).join("");
+    }).join("") + (it.layout === "home" ? placeholder("The gallery tiles appear here") : "");
   }
 
   /* ---------- drawing ---------- */
@@ -184,7 +186,7 @@
       field("Category", "category", "text", "The small label under the title.") +
       field("Address", "slug", "text", isNew(local) ? "Last part of the link." : "Changing this breaks existing links.") +
       '<datalist id="cats"><option value="Drops"><option value="vignettes"></datalist>';
-    if (local.kind === "page") return (local.layout === "home" || local.heading ? field("Big heading", "heading", "text", "The large line at the top.") : "") +
+    if (local.kind === "page") return (local.layout === "home" || local.heading ? field("Big heading", "heading", "text", "The large line at the top. Leave empty for none.") : "") +
       field("Title", "title", "text", local.heading ? "Shown in the browser tab." : "") +
       (local.path === "index.html" ? "" : field("Address", "permalink", "text", "For example /now/")) +
       (isNew(local) ? field("Layout", "layout", "", "", ["page", "home", "default"]) : "");
