@@ -44,6 +44,7 @@ markdown: kramdown
 highlighter: rouge
 
 exclude:
+  - tools          # maintenance scripts; not part of the published site
   - Gemfile
   - Gemfile.lock
   - README.md
