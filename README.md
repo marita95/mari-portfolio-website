@@ -13,7 +13,7 @@ _config.yml            site settings (title, collections, permalinks)
 Gemfile                pins Jekyll to GitHub Pages' version for local preview
 _layouts/              default, home, page, post, gallery
 _includes/             head, header (logo + menu), footer, gallery-tiles, lightbox
-_data/navigation.yml   the menu links (About / Blog / Photos)
+_data/navigation.yml   the menu links (Home / Blog / Photos)
 assets/css/main.css    all styling (plain CSS — no Sass, builds anywhere)
 assets/js/main.js      menu overlay + lightbox (vanilla JS)
 assets/fonts/          Vollkorn + Fira Code (self-hosted, SIL OFL)
