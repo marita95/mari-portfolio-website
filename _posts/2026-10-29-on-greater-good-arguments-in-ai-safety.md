@@ -5,7 +5,7 @@ date: 2026-10-29 12:00:00 +0000
 categories: Drops
 ---
 
-*This is a response to the first half of [this LessWrong post](https://www.lesswrong.com/posts/WRvxRHMCmc3Qt4axz/greater-good-arguments-in-ai-safety).*
+*This is kind of a response to the first half of [this LessWrong post](https://www.lesswrong.com/posts/WRvxRHMCmc3Qt4axz/greater-good-arguments-in-ai-safety), though I think it could be a lot better and probably suffers from some blindspots on EA.*
 
 In my view, they gave almost no good arguments about why EA philanthropy may be a bigger issue than most admit, and why leftists argue that it can further entrench societal and economic norms.
 

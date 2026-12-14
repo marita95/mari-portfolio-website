@@ -87,7 +87,7 @@
                   : its.map(function (x, i) { return (b.ordered ? (i + 1) + ". " : "- ") + x; }).join("\n");
     }
     if (!txt) return "";
-    if (b.type === "paragraph") return html ? "<p>" + inline(txt, link) + "</p>" : txt;
+    if (b.type === "paragraph") return html ? txt.split(/\n\s*\n/).map(function (x) { return "<p>" + inline(x.trim(), link) + "</p>"; }).join("\n") : txt;
     if (b.type === "heading") { n = b.level === 3 ? 3 : 2; return html ? "<h" + n + ">" + inline(txt, link) + "</h" + n + ">" : "###".slice(0, n) + " " + txt; }
     if (b.type === "label") return html ? "<p><strong>" + inline(txt, link) + "</strong></p>" : "**" + txt + "**";
     if (b.type === "quote") return html ? "<blockquote><p>" + inline(txt, link) + "</p></blockquote>"

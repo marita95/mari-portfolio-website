@@ -57,7 +57,8 @@ def block_out(b, as_html):
     if not txt:
         return ""
     if t == "paragraph":
-        return "<p>%s</p>" % inline(txt) if as_html else txt
+        # a blank line inside the block starts a new paragraph, as it does in Markdown
+        return "\n".join("<p>%s</p>" % inline(x.strip()) for x in re.split(r"\n\s*\n", txt)) if as_html else txt
     if t == "heading":
         n = 3 if b.get("level") == 3 else 2
         return "<h%d>%s</h%d>" % (n, inline(txt), n) if as_html else "#" * n + " " + txt
