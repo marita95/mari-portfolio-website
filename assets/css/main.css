@@ -165,6 +165,8 @@ main { display: block; margin-top: var(--space-60); }
 .entry figure { margin: var(--space-40) 0; }
 /* Homepage photo: a quarter of the column, but not a thumbnail on phones. */
 .home .entry figure img { width: max(25%, 180px); }
+/* A blank line before each section label that follows a list. */
+.page .entry > :is(ul, ol) + p { margin-top: 1.6em; }
 .entry figcaption { font-size: 0.85rem; color: var(--muted); text-align: center; margin-top: 0.5rem; }
 .entry ul, .entry ol { margin: 0; padding-left: 1.3em; }
 .entry li + li { margin-top: 0.3rem; }
