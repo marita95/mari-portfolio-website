@@ -185,6 +185,14 @@ main { display: block; margin-top: var(--space-60); }
 }
 
 .post .entry { margin-top: var(--space-40); }
+.upvote {
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 44px; margin: var(--space-40) 0 0 -10px; padding: 4px 10px;
+  border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+}
+.upvote[hidden] { display: none; }
+.upvote[aria-pressed="true"] { color: salmon; cursor: default; }
+.upvote-count { margin-top: -3px; font-size: 0.8rem; line-height: 1.2; }
 .back-link { margin-top: var(--space-60); }
 
 /* ============================== Blog list ============================= */
